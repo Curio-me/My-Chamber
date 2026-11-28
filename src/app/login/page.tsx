@@ -362,7 +362,7 @@ export default function LoginPage() {
     if (!formatCheck.isValid) {
       setMessage({
         type: "error",
-        text: `Invalid Bar Council format (${rawEnrollment}). ${formatCheck.suggestion || "Must follow [State]/[Number]/[Year], e.g. PH/7797/2025. Asterisks (*) or placeholders are strictly prohibited."}`,
+        text: `Invalid Bar Council format (${rawEnrollment}). ${formatCheck.suggestion || "Must follow [State]/[Number]/[Year], e.g. D/1234/2020. Asterisks (*) or placeholders are strictly prohibited."}`,
       });
       return;
     }
@@ -662,7 +662,7 @@ export default function LoginPage() {
                       <label className="block text-[#14231C] text-xs font-semibold mb-1.5 flex items-center justify-between">
                         <span>Email or Bar Council ID</span>
                         <span className="text-[10px] text-[#163826] font-semibold font-mono bg-[#EBF3ED] px-2 py-0.5 rounded-full border border-[#163826]/20">
-                          e.g. PH/7797/2025
+                          e.g. D/1234/2020
                         </span>
                       </label>
                       <div className="relative">
@@ -738,7 +738,7 @@ export default function LoginPage() {
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="e.g. Adv. RajaVikrant Sharma"
+                        placeholder="e.g. Adv. Rajesh Verma"
                         className="w-full bg-[#FAF8F5] border border-[#E7E0D5] text-[#14231C] placeholder-[#8C9890] rounded-xl px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-[#163826] focus:ring-1 focus:ring-[#163826] transition-all"
                       />
                     </div>
@@ -755,7 +755,7 @@ export default function LoginPage() {
                         required
                         value={enrollmentNo}
                         onChange={(e) => setEnrollmentNo(e.target.value)}
-                        placeholder="e.g. PH/7797/2025 or D/1234/2020"
+                        placeholder="e.g. D/1234/2020 or MAH/567/2019"
                         className="w-full bg-[#FAF8F5] border border-[#E7E0D5] text-[#14231C] placeholder-[#8C9890] rounded-xl px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-[#163826] focus:ring-1 focus:ring-[#163826] transition-all"
                       />
                       <p className="text-[10px] text-[#6B7870] mt-1">

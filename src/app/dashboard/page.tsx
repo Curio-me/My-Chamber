@@ -1300,7 +1300,7 @@ export default function DashboardPage() {
                     setProfile({ ...profile, enrollmentNo: e.target.value });
                     if (saveErrorMessage) setSaveErrorMessage(null);
                   }}
-                  placeholder="e.g. PH/7797/2025 or D/1234/2020"
+                  placeholder="e.g. D/1234/2020 or MAH/567/2019"
                   className={`w-full bg-[#FAF8F5] border rounded-xl px-3.5 py-2.5 text-sm text-[#14231C] focus:outline-none transition-colors ${
                     !profile.enrollmentNo?.trim()
                       ? "border-amber-500/60 focus:border-amber-400"
