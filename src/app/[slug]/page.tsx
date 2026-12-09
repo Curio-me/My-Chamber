@@ -34,6 +34,8 @@ const RESERVED_SLUGS = new Set([
   "demo",
   "find",
   "guides",
+  "calendar",
+  "calendars",
   "login",
   "privacy",
   "api",

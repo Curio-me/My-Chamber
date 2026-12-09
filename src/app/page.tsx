@@ -1095,6 +1095,10 @@ export default function Home() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[#163826] pt-1">
+          <Link href="/calendars" className="hover:underline">
+            Court Calendars
+          </Link>
+          <span>•</span>
           <Link href="/guides" className="hover:underline">
             Advocate Guides
           </Link>
