@@ -59,6 +59,12 @@ export default function Navbar() {
             >
               FAQ
             </Link>
+            <Link
+              href="/guides"
+              className="text-[#526057] hover:text-[#14231C] text-sm font-semibold transition-colors"
+            >
+              Guides
+            </Link>
 
             {user ? (
               <div className="flex items-center gap-2.5">
@@ -112,6 +118,7 @@ export default function Navbar() {
           <Link href="/" onClick={() => setMenuOpen(false)} className="text-[#3F4D45] hover:text-[#14231C] text-sm font-semibold py-1">Home</Link>
           <Link href="/#features" onClick={() => setMenuOpen(false)} className="text-[#3F4D45] hover:text-[#14231C] text-sm font-semibold py-1">Features</Link>
           <Link href="/#faq" onClick={() => setMenuOpen(false)} className="text-[#3F4D45] hover:text-[#14231C] text-sm font-semibold py-1">FAQ</Link>
+          <Link href="/guides" onClick={() => setMenuOpen(false)} className="text-[#3F4D45] hover:text-[#14231C] text-sm font-semibold py-1">Guides</Link>
           
           {user ? (
             <>

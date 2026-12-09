@@ -167,6 +167,9 @@ export default function Home() {
             <a href="#faq" className="hover:text-[#14231C] transition-colors">
               FAQ
             </a>
+            <Link href="/guides" className="hover:text-[#14231C] transition-colors">
+              Guides
+            </Link>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EBF3ED] text-[#163826] text-[11px] font-bold">
               100% Free
             </span>
@@ -221,6 +224,13 @@ export default function Home() {
               className="text-sm font-semibold text-[#3F4D45] py-2 border-b border-[#F0ECE4]"
             >
               FAQ
+            </Link>
+            <Link
+              href="/guides"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-sm font-semibold text-[#3F4D45] py-2 border-b border-[#F0ECE4]"
+            >
+              Guides
             </Link>
             <Link
               href="/login"
