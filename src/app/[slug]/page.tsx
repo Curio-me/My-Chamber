@@ -33,13 +33,25 @@ const RESERVED_SLUGS = new Set([
   "dashboard",
   "demo",
   "find",
+  "guides",
   "login",
+  "privacy",
   "api",
   "favicon.ico",
   "robots.txt",
   "sitemap.xml",
   "adv",
 ]);
+
+function isValidChamberHandle(slug: string): boolean {
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    return false;
+  }
+  return /^[a-z0-9-_]{4,20}$/i.test(decoded);
+}
 
 export async function generateMetadata({
   params,
@@ -233,8 +245,12 @@ export default async function Page({
       })()
     : null;
 
-  // If no published profile exists in the database, render the Available Handle reservation view
+  // If no published profile exists in the database:
+  // Return 404 for malformed/junk URLs (e.g. /& or <4 chars) so Google never indexes them
   if (!publicAdvocateData) {
+    if (!isValidChamberHandle(slug)) {
+      notFound();
+    }
     return <UnclaimedChamberView slug={slug} />;
   }
 

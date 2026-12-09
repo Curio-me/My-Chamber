@@ -1084,7 +1084,11 @@ export default function Home() {
           © {new Date().getFullYear()} My Chamber • न्याय सबके लिए
         </p>
 
-        <div className="flex items-center justify-center gap-3 text-xs font-semibold text-[#163826] pt-1">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[#163826] pt-1">
+          <Link href="/guides" className="hover:underline">
+            Advocate Guides
+          </Link>
+          <span>•</span>
           <Link href="/privacy" className="hover:underline">
             Privacy Policy (DPDP Act, 2023)
           </Link>
