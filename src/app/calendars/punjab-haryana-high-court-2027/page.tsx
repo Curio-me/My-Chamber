@@ -170,7 +170,10 @@ export default function PhhcCalendar2027Page() {
               June 01 – June 30, 2027
             </h2>
             <p className="text-xs sm:text-sm text-[#526057] leading-relaxed">
-              Marked in the Red Colour Box on the 2027 calendar. Sundays, 2nd &amp; 4th Saturdays (except April 24, 2027), and Gazetted/Local holidays are also closed.
+              Marked in the Red Colour Box on the 2027 calendar. Additional court break weeks shown in red on the official grid include{" "}
+              <strong className="text-[#14231C]">March 21–28</strong>,{" "}
+              <strong className="text-[#14231C]">October 23–31 (Diwali Break)</strong>, and{" "}
+              <strong className="text-[#14231C]">December 25–31 (Winter Break)</strong>.
             </p>
           </div>
 
