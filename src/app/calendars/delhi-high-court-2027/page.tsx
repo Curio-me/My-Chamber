@@ -143,15 +143,15 @@ export default function DelhiHighCourtCalendar2027Page() {
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="/calendars/delhi-high-court-calendar-2027-mychamber.pdf"
-              download="Delhi-High-Court-Calendar-2027-MyChamber.pdf"
+              href="/calendars/delhi-high-court-calendar-2027.pdf"
+              download="Delhi-High-Court-Calendar-2027.pdf"
               className="inline-flex items-center gap-2 bg-[#163826] hover:bg-[#1E4A33] text-[#FAF7F2] font-bold text-sm px-6 py-3.5 rounded-full shadow-sm transition-all"
             >
               <Download className="w-4 h-4 text-[#E6D5B8]" />
               <span>Download Printable 2027 PDF</span>
             </a>
             <a
-              href="/calendars/delhi-high-court-calendar-2027-mychamber.pdf"
+              href="/calendars/delhi-high-court-calendar-2027.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#FAF8F5] hover:bg-[#F3EFE6] text-[#14231C] border border-[#DCD5C9] font-bold text-sm px-6 py-3.5 rounded-full transition-all"

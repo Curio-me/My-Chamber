@@ -99,8 +99,8 @@ export default function CourtCalendarsHubPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="/calendars/delhi-high-court-calendar-2027-mychamber.pdf"
-                download="Delhi-High-Court-Calendar-2027-MyChamber.pdf"
+                href="/calendars/delhi-high-court-calendar-2027.pdf"
+                download="Delhi-High-Court-Calendar-2027.pdf"
                 className="inline-flex items-center justify-center gap-2 bg-[#FAF8F5] hover:bg-[#F3EFE6] text-[#14231C] border border-[#DCD5C9] font-bold text-sm px-6 py-3 rounded-full transition-all"
               >
                 <Download className="w-4 h-4 text-[#163826]" />
@@ -140,8 +140,8 @@ export default function CourtCalendarsHubPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="/calendars/punjab-haryana-high-court-calendar-2027-mychamber.pdf"
-                download="Punjab-Haryana-High-Court-Calendar-2027-MyChamber.pdf"
+                href="/calendars/punjab-haryana-high-court-calendar-2027.pdf"
+                download="Punjab-Haryana-High-Court-Calendar-2027.pdf"
                 className="inline-flex items-center justify-center gap-2 bg-[#FAF8F5] hover:bg-[#F3EFE6] text-[#14231C] border border-[#DCD5C9] font-bold text-sm px-6 py-3 rounded-full transition-all"
               >
                 <Download className="w-4 h-4 text-[#163826]" />
