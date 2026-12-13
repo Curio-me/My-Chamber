@@ -31,6 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/calendars/allahabad-high-court-2027`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/calendars/punjab-haryana-high-court-2027`,
       lastModified: new Date(),
       changeFrequency: "monthly",
