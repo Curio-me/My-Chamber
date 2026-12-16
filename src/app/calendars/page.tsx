@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import CalendarChamberStrip from "@/components/CalendarChamberStrip";
 import {
   ArrowLeft,
   ArrowRight,
@@ -65,6 +66,8 @@ export default function CourtCalendarsHubPage() {
             Clean, single-page A4 printable calendars, gazetted holiday tables, summer vacation dates, and court working Saturdays compiled for practicing advocates across India.
           </p>
         </section>
+
+        <CalendarChamberStrip courtLabel="Indian Courts" />
 
         {/* Calendar Cards */}
         <section className="space-y-4">

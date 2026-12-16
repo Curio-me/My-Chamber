@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import CalendarChamberStrip from "@/components/CalendarChamberStrip";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,7 +13,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Delhi High Court Calendar 2027 (PDF & Holiday List)",
+  title: "Delhi High Court & District Courts Calendar 2027 (PDF & Holiday List)",
   description:
     "Download the High Court of Delhi Calendar 2027 PDF. View all 37 holidays for Delhi High Court and Subordinate District Courts, Summer & Winter Vacation dates, and Court sitting Saturdays.",
   keywords: [
@@ -161,6 +162,8 @@ export default function DelhiHighCourtCalendar2027Page() {
             </a>
           </div>
         </header>
+
+        <CalendarChamberStrip courtLabel="Delhi High Court or District Courts" />
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-white rounded-3xl p-6 border border-[#E7E0D5] shadow-sm space-y-2.5">

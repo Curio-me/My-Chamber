@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import CalendarChamberStrip from "@/components/CalendarChamberStrip";
 import {
   ArrowLeft,
   ArrowRight,
@@ -158,6 +159,8 @@ export default function PhhcCalendar2027Page() {
             </a>
           </div>
         </header>
+
+        <CalendarChamberStrip courtLabel="Punjab & Haryana High Court" />
 
         {/* Key Highlights: Summer Vacation & Working Saturdays */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-5">

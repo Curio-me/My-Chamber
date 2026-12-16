@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import CalendarChamberStrip from "@/components/CalendarChamberStrip";
 import {
   ArrowLeft,
   ArrowRight,
@@ -139,6 +140,8 @@ export default function SupremeCourtCalendar2027Page() {
             </a>
           </div>
         </header>
+
+        <CalendarChamberStrip courtLabel="the Supreme Court" />
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="bg-white rounded-3xl p-6 border border-[#E7E0D5] shadow-sm space-y-2.5">
