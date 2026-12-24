@@ -9,6 +9,7 @@ import {
   QrCode,
   Scale,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -29,6 +30,15 @@ export const metadata: Metadata = {
 };
 
 const guides = [
+  {
+    href: "/guides/how-to-create-a-digital-chamber",
+    badge: "2-Min Setup Guide",
+    icon: Sparkles,
+    title: "How to Create a Digital Chamber for Advocates in India",
+    description:
+      "Step-by-step walkthrough to claim your mychamber.me/yourname handle, verify or hide your Bar Council number, and download your 1000×1200 QR code.",
+    readTime: "3 min read",
+  },
   {
     href: "/guides/how-to-get-chamber-in-court",
     badge: "Court Chamber Allotment",
