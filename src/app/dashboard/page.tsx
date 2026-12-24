@@ -185,18 +185,63 @@ export default function DashboardPage() {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(mapped));
               return;
             } else {
-              // Brand new advocate sign-up! Pre-populate email, name, and claimed handle
+              // Brand new advocate sign-up! Pre-populate email, name, enrollment, and claimed handle
+              const metaName = (user.user_metadata?.full_name || "").trim();
+              const metaEnrollment = (user.user_metadata?.enrollment_no || "").trim();
+              const metaSlug = (user.user_metadata?.claimed_slug || "").trim().toLowerCase();
+              const derivedFromName = metaName
+                .toLowerCase()
+                .replace(/^(advocate|adv\.?)\s+/i, "")
+                .replace(/[^a-z0-9]/g, "")
+                .slice(0, 20);
+              const initialSlug =
+                querySlug ||
+                metaSlug ||
+                (derivedFromName.length >= 4 ? derivedFromName : "");
+
+              const seededProfile: Advocate = {
+                ...EMPTY_ADVOCATE,
+                email: user.email || "",
+                fullName: metaName,
+                enrollmentNo: metaEnrollment,
+                slug: initialSlug,
+              };
+
               setProfile((prev) => ({
                 ...prev,
-                email: prev.email || user.email || "",
-                fullName: prev.fullName || user.user_metadata?.full_name || "",
-                enrollmentNo: prev.enrollmentNo || user.user_metadata?.enrollment_no || "",
-                slug: querySlug || prev.slug || "",
+                email: prev.email || seededProfile.email,
+                fullName: prev.fullName || seededProfile.fullName,
+                enrollmentNo: prev.enrollmentNo || seededProfile.enrollmentNo,
+                slug: initialSlug || prev.slug || "",
               }));
+
               if (storedClaimSlug) {
                 try {
                   sessionStorage.removeItem("pending_claim_slug");
                 } catch {}
+              }
+
+              // Auto-save initial Chamber record for email sign-ups that already supplied valid Name + Bar Council ID
+              if (
+                metaName.length >= 2 &&
+                metaEnrollment &&
+                initialSlug.length >= 4 &&
+                validateBarCouncilFormat(metaEnrollment).isValid
+              ) {
+                const { data: existingSlugRow } = await supabase
+                  .from("advocate_profiles")
+                  .select("slug")
+                  .eq("slug", initialSlug)
+                  .maybeSingle();
+
+                if (!existingSlugRow) {
+                  const autoSaved = await upsertAdvocateProfile(seededProfile);
+                  if (autoSaved.success) {
+                    setProfile(seededProfile);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(seededProfile));
+                    return;
+                  }
+                }
               }
             }
           }

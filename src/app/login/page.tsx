@@ -344,6 +344,12 @@ export default function LoginPage() {
       return;
     }
 
+    const cleanFullName = (fullName || "").trim();
+    if (cleanFullName.length < 2) {
+      setMessage({ type: "error", text: "Please enter your full name (e.g. Adv. Rajesh Verma)." });
+      return;
+    }
+
     if (!identifier.includes("@")) {
       setMessage({ type: "error", text: "Please provide a valid email address for account creation." });
       return;
@@ -384,15 +390,23 @@ export default function LoginPage() {
 
       // 2. Register account with Supabase
       const redirectTo = getDashboardRedirectUrl();
+      const autoSlug =
+        claimedSlug ||
+        cleanFullName
+          .toLowerCase()
+          .replace(/^(advocate|adv\.?)\s+/i, "")
+          .replace(/[^a-z0-9]/g, "")
+          .slice(0, 20);
 
       const { data, error } = await supabase.auth.signUp({
-        email: identifier,
+        email: identifier.trim(),
         password,
         options: {
           emailRedirectTo: redirectTo,
           data: {
-            full_name: fullName,
-            enrollment_no: enrollmentNo.trim(),
+            full_name: cleanFullName,
+            enrollment_no: rawEnrollment,
+            ...(autoSlug.length >= 4 ? { claimed_slug: autoSlug } : {}),
           },
         },
       });
@@ -403,12 +417,20 @@ export default function LoginPage() {
         return;
       }
 
+      if (data.session) {
+        // Instant session active (email confirmation disabled or auto-confirmed): go straight to Studio!
+        const nextSlug = claimedSlug || (autoSlug.length >= 4 ? autoSlug : "");
+        window.location.href = nextSlug
+          ? `/dashboard?slug=${encodeURIComponent(nextSlug)}`
+          : "/dashboard";
+        return;
+      }
+
       if (data.user) {
         setMessage({
           type: "success",
-          text: "Chamber account created! Check your email for verification link or log in now.",
+          text: `Confirmation link sent to ${identifier.trim()}! Open your inbox (or Spam/Promotions folder) and click the verification link to launch your Chamber Studio.`,
         });
-        setTab("password");
       }
     } catch (err: any) {
       setMessage({ type: "error", text: err.message || "An unexpected error occurred." });
@@ -736,6 +758,7 @@ export default function LoginPage() {
                       </label>
                       <input
                         type="text"
+                        required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Adv. Rajesh Verma"
