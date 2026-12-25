@@ -235,6 +235,47 @@ export default function CourtCalendarsHubPage() {
             </div>
           </div>
 
+          {/* Rajasthan Civil Courts 2027 */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E0D5] shadow-sm hover:border-[#163826]/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EBF3ED] text-[#163826] text-[11px] font-bold">
+                  <Landmark className="w-3.5 h-3.5" />
+                  <span>2027 Calendar</span>
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#E7E0D5] text-[#526057] text-[11px] font-semibold">
+                  Summer &amp; Winter Vacations • 24 Restricted Holidays • A4 PDF
+                </span>
+              </div>
+
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#14231C]">
+                Rajasthan High Court — Civil Courts Calendar 2027
+              </h2>
+
+              <p className="text-sm text-[#526057] max-w-2xl leading-relaxed">
+                Complete 2027 Rajasthan Civil Courts calendar with Vikram/Shaka Samvat dates, monthly holidays, Summer &amp; Winter Vacations, and all 24 Restricted Holidays.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0 w-full md:w-auto">
+              <Link
+                href="/calendars/rajasthan-civil-courts-2027"
+                className="inline-flex items-center justify-center gap-2 bg-[#163826] hover:bg-[#1E4A33] text-[#FAF7F2] font-bold text-sm px-6 py-3 rounded-full shadow-sm transition-all"
+              >
+                <span>View Holiday List</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="/calendars/rajasthan-civil-courts-calendar-2027.pdf"
+                download="Rajasthan-Civil-Courts-Calendar-2027.pdf"
+                className="inline-flex items-center justify-center gap-2 bg-[#FAF8F5] hover:bg-[#F3EFE6] text-[#14231C] border border-[#DCD5C9] font-bold text-sm px-6 py-3 rounded-full transition-all"
+              >
+                <Download className="w-4 h-4 text-[#163826]" />
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </div>
+
           {/* Punjab & Haryana High Court 2027 */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E0D5] shadow-sm hover:border-[#163826]/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-3">
