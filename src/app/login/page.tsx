@@ -20,6 +20,7 @@ import {
   Upload,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import WinterSnow from "@/components/WinterSnow";
 import { ShieldIcon } from "@/components/Logo";
 import { supabase, checkBarCouncilUnique, submitChamberClaim, validateBarCouncilFormat } from "@/lib/supabase";
 
@@ -447,6 +448,7 @@ export default function LoginPage() {
 
   return (
     <>
+      <WinterSnow />
       <Navbar />
       <main className="min-h-screen bg-[#FAF7F2] text-[#14231C] flex items-center justify-center px-4 pt-28 pb-16 font-sans">
         <div className="w-full max-w-md">

@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Logo, { ShieldIcon } from "@/components/Logo";
-import WinterSnow from "@/components/WinterSnow";
 import { supabase } from "@/lib/supabase";
 import {
   Scale,
@@ -149,7 +148,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#14231C] selection:bg-[#1C4532] selection:text-white">
-      <WinterSnow />
       {/* ── 1. Floating Capsule / Pill Navbar ────────────────────────────────── */}
       <header className="sticky top-4 z-50 px-4 sm:px-6 max-w-6xl mx-auto">
         <nav className="bg-white/95 backdrop-blur-md border border-[#E7E0D5] rounded-full px-5 py-3 shadow-sm flex items-center justify-between transition-all">

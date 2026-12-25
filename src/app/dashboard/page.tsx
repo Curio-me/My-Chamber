@@ -15,6 +15,7 @@ import {
 import { EMPTY_ADVOCATE, DEMO_ADVOCATE } from "@/lib/demoData";
 import ProfileCard from "@/components/ProfileCard";
 import Logo from "@/components/Logo";
+import WinterSnow from "@/components/WinterSnow";
 import { normalizeSocialUrl, extractSocialHandle } from "@/lib/urlHelpers";
 import {
   upsertAdvocateProfile,
@@ -998,6 +999,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#14231C] flex flex-col font-sans">
+      <WinterSnow />
       
       {/* ── Top Navigation Bar ────────────────────────────────────────────── */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E7E0D5] px-4 sm:px-6 py-3 shadow-sm">
