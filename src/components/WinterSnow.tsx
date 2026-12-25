@@ -14,10 +14,15 @@ interface Flake {
   isGold: boolean;
 }
 
+// Automatically turns off after 1st February 2027 (00:00:00 IST on Feb 2, 2027)
+const SNOW_CUTOFF_MS = new Date("2027-02-02T00:00:00+05:30").getTime();
+
 export default function WinterSnow() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    if (Date.now() >= SNOW_CUTOFF_MS) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
